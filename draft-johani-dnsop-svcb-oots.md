@@ -204,6 +204,10 @@ In an oots record, a TargetName of "." refers to the nameserver itself.
 Resolvers use the addresses of the nameserver, and not those of the owner name of
 the oots record. This is an exception to {{Section 2.5.2 of RFC9460}}.
 
+Because the record does not name the nameserver, the same oots record can be used
+for a nameserver that is known by many names, by means of AliasMode records at
+the signal names that correspond to them.
+
 There MUST NOT be more than one oots record in a signal. Every other SVCB record
 in the signal is an ordinary record, as described in
 {{I-D.johani-dnsop-transport-signaling}}, and MUST have a SvcPriority greater
@@ -286,8 +290,11 @@ A resolver that connects to a nameserver using a transport chosen from an oots
 record does not authenticate the nameserver. It MUST accept any certificate that
 the nameserver presents.
 
-An operator that wants resolvers to be able to authenticate its nameservers
-should publish ordinary records without an oots record.
+The name that a resolver has for a nameserver comes from an NS record, often in a
+referral. Many different names can refer to the same nameserver, and the
+nameserver does not generally know what they are. There is no name that both
+sides can be expected to agree on, and so nothing dependable to validate a
+certificate against.
 
 # Operational Considerations
 
