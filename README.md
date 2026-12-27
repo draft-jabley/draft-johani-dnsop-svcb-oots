@@ -13,7 +13,8 @@
 
 An experimental, transitional mechanism that lets an operator ask resolvers to divide their queries between transports in approximate proportions. It is layered on the base specification, and can be forgotten when the transition is over.
 
-* [The draft](draft-johani-dnsop-svcb-oots.md)
+* [Editor's copy](https://draft-jabley.github.io/draft-johani-dnsop-svcb-oots/draft-johani-dnsop-svcb-oots.html)
+* [Source](draft-johani-dnsop-svcb-oots.md)
 * [Differences from the original](DIFFERENCES.md), with reasons
 * [The companion draft](https://github.com/draft-jabley/draft-johani-dnsop-transport-signaling)
 
@@ -35,6 +36,6 @@ $ make
 Command line usage requires that you have the necessary software installed.  See
 [the instructions](https://github.com/martinthomson/i-d-template/blob/main/doc/SETUP.md).
 
-The GitHub workflows that normally accompany this template, which publish an
-editor's copy and submit tagged versions to the datatracker, have been left out
-on purpose.
+The GitHub workflow that builds the editor's copy is the usual one for this
+template. The workflow that submits tagged versions to the datatracker has been
+left out on purpose. Do not add it.
