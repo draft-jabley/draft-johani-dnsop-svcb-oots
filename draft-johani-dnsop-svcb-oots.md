@@ -169,6 +169,26 @@ oots="do53:85,dot:5,doq:10"
 This requests that about 85% of queries be sent using Do53, 5% using DoT and
 10% using DoQ.
 
+The weights in that example add up to 100, and so each one is the same as the
+percentage that it requests. That is a coincidence. Weights are not percentages, and
+do not have to add up to 100. In the following example they add up to 4:
+
+~~~
+oots="do53:2,dot:1,doq:1"
+~~~
+
+This requests that about 50% of queries be sent using Do53, 25% using DoT and
+25% using DoQ.
+
+Omitting Do53 does not mean that it receives whatever is left over from 100. In the
+following example, Do53 has its default weight of 100, and the weights add up to 150:
+
+~~~
+oots="dot:50"
+~~~
+
+This requests that about 33% of queries be sent using DoT, and not 50%.
+
 ## Wire Format
 
 The wire-format value is the concatenation of one or more entries, each of
