@@ -239,6 +239,11 @@ the other records in the signal.
 
 If it finds more than one, it MUST use Do53.
 
+A resolver with a policy of using only transports that are encrypted and
+authenticated MUST NOT use an oots record when acting under that policy, because an
+oots record provides neither assurance. It ignores the oots record, and processes the
+rest of the signal.
+
 A resolver MUST ignore an "oots" SvcParam in a record that does not meet the
 requirements in {{publishing}}, and process the signal as if the SvcParam were
 not there.
