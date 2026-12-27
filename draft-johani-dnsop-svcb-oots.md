@@ -288,7 +288,8 @@ of them would establish connections, whatever the weights were.
 
 A resolver that connects to a nameserver using a transport chosen from an oots
 record does not authenticate the nameserver. It MUST accept any certificate that
-the nameserver presents.
+the nameserver presents. This is different from the use of ordinary records, which
+requires authentication.
 
 Resolvers authenticate a nameserver using the TargetName of an ordinary record
 ({{I-D.johani-dnsop-transport-signaling}}). The TargetName of an oots record is
@@ -314,10 +315,14 @@ Operators might prefer a short TTL while weights are being adjusted.
 
 An operator that no longer needs to limit the use of encrypted transports:
 
-1. publishes ordinary records alongside the oots record, if they are not there
+1. makes sure that its nameservers present certificates that are valid for the
+   TargetName of the ordinary records, since resolvers that use those records
+   require it;
+
+2. publishes ordinary records alongside the oots record, if they are not there
    already;
 
-2. removes the oots record.
+3. removes the oots record.
 
 After that, the signal is an ordinary one, and resolvers treat it in the same
 way whether or not they support "oots".
