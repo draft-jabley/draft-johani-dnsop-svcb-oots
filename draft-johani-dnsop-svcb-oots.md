@@ -156,6 +156,16 @@ A weight of 0 means that resolvers should not choose the transport.
 An "oots" SvcParam with no entry for Do53 is treated as if it had one with a
 weight of 100. A transport other than Do53 with no entry has a weight of 0.
 
+{:aside}
+> Question for the reader: should an entry for Do53 be mandatory? The default weight
+> of 100 dates from when weights were independent of each other, and meant that
+> a nameserver could serve all of its queries over Do53. Now that weights are
+> relative, the effect of the default depends on the other weights. Is it useful, or
+> just annoying? If an entry for Do53 were mandatory, there would be no need for a
+> default, and an "oots" SvcParam without one would be malformed.
+>
+> This note is to be removed before publication.
+
 ## Presentation Format
 
 The presentation value is a comma-separated list of one or more entries. Each

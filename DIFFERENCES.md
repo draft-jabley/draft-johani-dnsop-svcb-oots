@@ -24,4 +24,4 @@ The wire format has not changed, and neither has the codepoint. An implementatio
 ## Open questions
 
 1. **When to choose.** This text says once for each nameserver, until the TTL expires. That limits how many resolvers perform TLS handshakes. Choosing again for every query would give more accurate shares, but most busy resolvers would end up connecting.
-2. **Default for Do53.** If Do53 is not listed, it has a weight of 100, as in the original. With relative weights it might be simpler to require it to be listed.
+2. **Default for Do53.** If Do53 is not listed, it has a weight of 100, as in the original. With relative weights it might be simpler to require it to be listed. There is a note in the draft that asks readers about this.
