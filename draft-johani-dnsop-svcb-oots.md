@@ -290,11 +290,11 @@ A resolver that connects to a nameserver using a transport chosen from an oots
 record does not authenticate the nameserver. It MUST accept any certificate that
 the nameserver presents.
 
-The name that a resolver has for a nameserver comes from an NS record, often in a
-referral. Many different names can refer to the same nameserver, and the
-nameserver does not generally know what they are. There is no name that both
-sides can be expected to agree on, and so nothing dependable to validate a
-certificate against.
+Resolvers authenticate a nameserver using the TargetName of an ordinary record
+({{I-D.johani-dnsop-transport-signaling}}). The TargetName of an oots record is
+always ".", which does not provide a name to validate a certificate against. The
+nameserver name is not a substitute, because many different names can refer to the
+same nameserver, and its operator does not generally know what they all are.
 
 # Operational Considerations
 

@@ -6,7 +6,7 @@ Compared with `draft-johani-dnsop-svcb-oots-00` (15 June 2026), which is the ref
 |:--|:--|
 | oots is described as a transitional layer on top of the base specification, with instructions for removing it. | When the transition is over, the document and the code that supports it can be forgotten. |
 | The intended status is Experimental, not Standards Track, and there is a short description of the experiment. | oots is for experimenting with load. It is not meant for permanent use in production. |
-| Resolvers using an oots record accept any certificate. | A nameserver can be known by many names, and doesn't generally know what they are, so there is nothing dependable to validate a certificate against. oots only controls load in any case. The original doesn't discuss it. |
+| Resolvers using an oots record accept any certificate. | Certificates are validated against the TargetName, and an oots record doesn't have a useful one. oots only controls load in any case. The original doesn't discuss it. |
 | Weights are relative. The share for a transport is its weight divided by the sum of all the weights. | The original says that each weight is a separate statement of confidence, as a percentage, and not an instruction on how to split queries. A resolver can't act on that consistently. |
 | Weights can be from 0 to 255. | The original treats anything above 100 as 100. Relative weights have no natural maximum, and the field is already one octet. |
 | The procedure for choosing a transport is specified, and is similar to SRV weights. | The original leaves it to the resolver. |
