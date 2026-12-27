@@ -11,7 +11,7 @@
 
 ## Background
 
-A transitional mechanism that lets an operator ask resolvers to divide their queries between transports in approximate proportions. It is layered on the base specification, and can be forgotten when the transition is over.
+An experimental, transitional mechanism that lets an operator ask resolvers to divide their queries between transports in approximate proportions. It is layered on the base specification, and can be forgotten when the transition is over.
 
 * [The draft](draft-johani-dnsop-svcb-oots.md)
 * [Differences from the original](DIFFERENCES.md), with reasons

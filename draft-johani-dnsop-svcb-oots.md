@@ -1,7 +1,7 @@
 ---
 title: "An SVCB Service Parameter for Opportunistic Operator-led Transport Signaling (oots)"
 abbrev: "SVCB oots SvcParamKey"
-category: std
+category: exp
 
 docname: draft-johani-dnsop-svcb-oots-latest
 submissiontype: IETF
@@ -57,9 +57,9 @@ over those transports.
 
 This document specifies "oots", a Service Parameter Key for SVCB
 records that allows an operator to publish the approximate share of
-queries that resolvers should send using each transport. It is a
-transitional mechanism. An operator stops using it once it is ready to
-serve all of its queries over encrypted transports.
+queries that resolvers should send using each transport. It is
+intended for experiments with load during the transition to encrypted
+transports, and not for permanent use in production.
 
 --- note_Unaffiliated_Side_Project
 
@@ -90,11 +90,30 @@ Signal) SvcParamKey, which allows an operator to ask resolvers to divide their
 use of the available transports in approximate proportions. An operator can
 begin with a small share for encrypted transports, and increase it over time.
 
-This mechanism is transitional. It is designed so that it can be added to and
+This mechanism is experimental and transitional. It is designed so that it can be added to and
 removed from an existing signal without affecting resolvers that do not support
 it. When it is no longer needed, operators can stop publishing it, resolvers
 can stop supporting it, and the mechanism described in
 {{I-D.johani-dnsop-transport-signaling}} continues to work without it.
+
+## The Experiment {#experiment}
+
+The purpose of "oots" is to let operators of nameservers and resolvers find out
+how encrypted transports behave under real load, while limiting the consequences
+if they behave badly. It is a means of controlling load, and nothing else. In
+particular, it does not provide for authentication of nameservers
+({{authentication}}).
+
+The experiment is intended to answer the following questions:
+
+* Do the shares of queries and connections that nameservers receive
+  approximate the weights that they publish?
+
+* Does the use of weights allow operators to increase the use of encrypted
+  transports without overloading their nameservers?
+
+The experiment is over when operators no longer need to limit the use of
+encrypted transports. It is not expected that "oots" will become a standard.
 
 # Conventions and Definitions
 
@@ -261,6 +280,15 @@ resolvers establish connections. If resolvers chose again for every query, most
 busy resolvers would soon choose each transport at least once, and nearly all
 of them would establish connections, whatever the weights were.
 
+## No Authentication {#authentication}
+
+A resolver that connects to a nameserver using a transport chosen from an oots
+record does not authenticate the nameserver. It MUST accept any certificate that
+the nameserver presents.
+
+An operator that wants resolvers to be able to authenticate its nameservers
+should publish ordinary records without an oots record.
+
 # Operational Considerations
 
 ## Accuracy
@@ -297,6 +325,11 @@ them to use an encrypted transport than the operator intended. The second might
 contribute to overloading a nameserver, if the attacker can affect the responses
 received by many resolvers. Signing the zone that contains the signal allows
 validating resolvers to detect the change.
+
+Connections made using an oots record are not authenticated
+({{authentication}}), and an attacker on the path between a resolver and a
+nameserver can impersonate the nameserver. The same is true of Do53, which a
+resolver would otherwise use.
 
 The weights do not protect a nameserver from clients that ignore them.
 Nameservers that accept encrypted transports need to be able to limit the
